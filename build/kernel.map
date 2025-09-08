@@ -1,0 +1,503 @@
+
+Discarded input sections
+
+ .comment       0x0000000000000000       0x13 build/obj/core/kernel.o
+ .eh_frame      0x0000000000000000       0x58 build/obj/core/kernel.o
+ .comment       0x0000000000000000       0x13 build/obj/core/modules.o
+ .eh_frame      0x0000000000000000       0xc0 build/obj/core/modules.o
+ .comment       0x0000000000000000       0x13 build/obj/core/syscall.o
+ .eh_frame      0x0000000000000000      0x290 build/obj/core/syscall.o
+ .comment       0x0000000000000000       0x13 build/obj/core/init.o
+ .eh_frame      0x0000000000000000       0xb8 build/obj/core/init.o
+ .comment       0x0000000000000000       0x13 build/obj/core/elf.o
+ .eh_frame      0x0000000000000000       0xa0 build/obj/core/elf.o
+ .comment       0x0000000000000000       0x13 build/obj/core/cpio.o
+ .eh_frame      0x0000000000000000      0x140 build/obj/core/cpio.o
+ .comment       0x0000000000000000       0x13 build/obj/cpu/gdt.o
+ .eh_frame      0x0000000000000000       0x58 build/obj/cpu/gdt.o
+ .comment       0x0000000000000000       0x13 build/obj/cpu/idt.o
+ .eh_frame      0x0000000000000000       0x58 build/obj/cpu/idt.o
+ .comment       0x0000000000000000       0x13 build/obj/cpu/com/ports.o
+ .eh_frame      0x0000000000000000       0xb8 build/obj/cpu/com/ports.o
+ .comment       0x0000000000000000       0x13 build/obj/cpu/com/debug.o
+ .eh_frame      0x0000000000000000      0x108 build/obj/cpu/com/debug.o
+ .comment       0x0000000000000000       0x13 build/obj/cpu/ints/pit.o
+ .eh_frame      0x0000000000000000       0x58 build/obj/cpu/ints/pit.o
+ .comment       0x0000000000000000       0x13 build/obj/cpu/ints/pic.o
+ .eh_frame      0x0000000000000000       0xc0 build/obj/cpu/ints/pic.o
+ .comment       0x0000000000000000       0x13 build/obj/cpu/ints/interrupts.o
+ .eh_frame      0x0000000000000000       0x90 build/obj/cpu/ints/interrupts.o
+ .comment       0x0000000000000000       0x13 build/obj/drv/video/videom.o
+ .eh_frame      0x0000000000000000       0x70 build/obj/drv/video/videom.o
+ .comment       0x0000000000000000       0x13 build/obj/drv/video/vga_default.o
+ .eh_frame      0x0000000000000000      0x108 build/obj/drv/video/vga_default.o
+ .comment       0x0000000000000000       0x13 build/obj/gen/string.o
+ .eh_frame      0x0000000000000000      0x110 build/obj/gen/string.o
+ .comment       0x0000000000000000       0x13 build/obj/gen/thread.o
+ .eh_frame      0x0000000000000000      0x1d8 build/obj/gen/thread.o
+ .comment       0x0000000000000000       0x13 build/obj/mem/mmu.o
+ .eh_frame      0x0000000000000000      0x210 build/obj/mem/mmu.o
+ .comment       0x0000000000000000       0x13 build/obj/fs/sysfs.o
+ .eh_frame      0x0000000000000000       0x38 build/obj/fs/sysfs.o
+ .comment       0x0000000000000000       0x13 build/obj/fs/vfs.o
+ .eh_frame      0x0000000000000000       0xa0 build/obj/fs/vfs.o
+ .comment       0x0000000000000000       0x13 build/obj/fs/tmpfs.o
+ .eh_frame      0x0000000000000000       0x50 build/obj/fs/tmpfs.o
+ .comment       0x0000000000000000       0x13 build/obj/fs/procfs.o
+ .eh_frame      0x0000000000000000       0x50 build/obj/fs/procfs.o
+ .comment       0x0000000000000000       0x13 build/obj/fs/devfs.o
+ .eh_frame      0x0000000000000000       0x88 build/obj/fs/devfs.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x0000000000100000                . = 0x100000
+                0x0000000000100000                _kernel_start = .
+
+.boot           0x0000000000100000       0x18
+ *(.multiboot2)
+ .multiboot2    0x0000000000100000       0x18 build/obj/boot/mb2.o
+
+.text           0x0000000000101000     0x72d9
+ *(.text)
+ .text          0x0000000000101000      0x307 build/obj/core/kernel.o
+                0x0000000000101000                kernel_main
+                0x00000000001012e0                thread_test
+ *fill*         0x0000000000101307        0x9 
+ .text          0x0000000000101310      0x3f3 build/obj/core/modules.o
+                0x0000000000101310                parse_multiboot2_info
+                0x0000000000101600                print_modules_info
+                0x00000000001016a0                get_module_data
+                0x00000000001016c0                get_module_size
+                0x00000000001016e0                get_module_cmdline
+ *fill*         0x0000000000101703       0x3d 
+ .text          0x0000000000101740      0xed1 build/obj/core/syscall.o
+                0x0000000000102480                syscall_init
+                0x0000000000102580                syscall_dispatch
+ *fill*         0x0000000000102611        0xf 
+ .text          0x0000000000102620      0xa6f build/obj/core/init.o
+                0x0000000000102d50                init_stage_mount_from_userspace
+                0x0000000000102d60                init_parse_and_exec
+ *fill*         0x000000000010308f       0x31 
+ .text          0x00000000001030c0      0x9c7 build/obj/core/elf.o
+                0x00000000001030c0                elf64_load_image
+                0x0000000000103960                elf64_load_from_initrd
+ *fill*         0x0000000000103a87       0x19 
+ .text          0x0000000000103aa0      0x57e build/obj/core/cpio.o
+                0x0000000000103b20                cpio_parse
+                0x0000000000103d70                cpio_list_files
+                0x0000000000103dd0                cpio_get_file
+                0x0000000000103ee0                cpio_extract_all
+                0x0000000000103f90                cpio_find
+ *fill*         0x000000000010401e        0x2 
+ .text          0x0000000000104020      0x1b8 build/obj/cpu/gdt.o
+                0x0000000000104020                gdt_init
+                0x0000000000104150                gdt_set_kernel_stack
+                0x0000000000104160                gdt_set_ist
+ *fill*         0x00000000001041d8        0x8 
+ .text          0x00000000001041e0      0x108 build/obj/cpu/idt.o
+                0x00000000001041e0                idt_set_gate
+                0x0000000000104230                idt_init
+                0x00000000001042e0                idt_load
+ *fill*         0x00000000001042e8        0x8 
+ .text          0x00000000001042f0       0x74 build/obj/cpu/com/ports.o
+                0x00000000001042f0                outb
+                0x0000000000104300                inb
+                0x0000000000104310                outw
+                0x0000000000104320                inw
+                0x0000000000104330                outl
+                0x0000000000104340                inl
+                0x0000000000104350                outsb
+                0x0000000000104360                insb
+ *fill*         0x0000000000104364       0x1c 
+ .text          0x0000000000104380      0x81b build/obj/cpu/com/debug.o
+                0x0000000000104670                qputc
+                0x0000000000104680                qwrite
+                0x0000000000104690                qprintf
+ *fill*         0x0000000000104b9b        0x5 
+ .text          0x0000000000104ba0       0x79 build/obj/cpu/ints/pit.o
+                0x0000000000104ba0                pit_init
+                0x0000000000104c00                pit_tick
+ *fill*         0x0000000000104c19        0x7 
+ .text          0x0000000000104c20      0x18e build/obj/cpu/ints/pic.o
+                0x0000000000104c20                pic_remap
+                0x0000000000104cf0                pic_eoi
+                0x0000000000104d30                pic_set_mask
+                0x0000000000104d70                pic_clear_mask
+ *fill*         0x0000000000104dae        0x2 
+ .text          0x0000000000104db0      0xb03 build/obj/cpu/ints/interrupts.o
+                0x0000000000104db0                interrupts_init
+                0x00000000001053a0                isr_handler
+ *fill*         0x00000000001058b3        0xd 
+ .text          0x00000000001058c0      0xab9 build/obj/drv/video/videom.o
+                0x00000000001058c0                init_video
+                0x00000000001059a0                kprintf
+ *fill*         0x0000000000106379        0x7 
+ .text          0x0000000000106380      0x3e3 build/obj/drv/video/vga_default.o
+                0x00000000001064b0                vga_clear
+                0x0000000000106520                vga_init
+                0x0000000000106580                vga_set_color
+                0x0000000000106590                vga_putc
+                0x00000000001066f0                vga_write
+                0x0000000000106730                vga_move_cursor
+ *fill*         0x0000000000106763       0x1d 
+ .text          0x0000000000106780      0x3fe build/obj/gen/string.o
+                0x0000000000106780                memset
+                0x0000000000106840                memcpy
+                0x00000000001068e0                memcmp
+                0x0000000000106920                strlen
+                0x0000000000106950                strcpy
+                0x0000000000106980                strncpy
+                0x0000000000106a00                strcmp
+                0x0000000000106a40                strncmp
+                0x0000000000106a80                strstr
+                0x0000000000106b00                strchr
+                0x0000000000106b40                strrchr
+ *fill*         0x0000000000106b7e        0x2 
+ .text          0x0000000000106b80      0x727 build/obj/gen/thread.o
+                0x0000000000106bf0                thread_init
+                0x0000000000106c80                thread_create
+                0x0000000000106d90                thread_current
+                0x0000000000106da0                thread_stop
+                0x0000000000106e00                thread_block
+                0x0000000000106e60                thread_schedule
+                0x00000000001070b0                thread_yield
+                0x00000000001070d0                thread_sleep
+                0x0000000000107110                thread_unblock
+                0x0000000000107180                thread_get
+                0x00000000001071c0                thread_get_pid
+                0x0000000000107240                thread_get_state
+                0x0000000000107290                thread_get_count
+                0x00000000001072a0                scheduler_enabled
+ *fill*         0x00000000001072a7       0x19 
+ .text          0x00000000001072c0      0x979 build/obj/mem/mmu.o
+                0x0000000000107490                mmu_map
+                0x0000000000107630                mmu_unmap
+                0x00000000001076e0                ioremap
+                0x0000000000107710                iounmap
+                0x0000000000107720                virt_to_phys
+                0x00000000001077b0                mmu_mark_user_access
+                0x00000000001078a0                paging_init
+                0x0000000000107960                mmu_alloc_page
+                0x00000000001079a0                mmu_map_alloc
+                0x0000000000107a60                heap_init
+                0x0000000000107a90                kmalloc
+                0x0000000000107b20                kcalloc
+                0x0000000000107b60                kfree
+                0x0000000000107bb0                krealloc
+ *fill*         0x0000000000107c39        0x7 
+ .text          0x0000000000107c40       0x2e build/obj/fs/sysfs.o
+                0x0000000000107c40                sysfs_create_root
+ *fill*         0x0000000000107c6e        0x2 
+ .text          0x0000000000107c70      0x111 build/obj/fs/vfs.o
+                0x0000000000107c70                vfs_init
+                0x0000000000107c80                vfs_mount
+                0x0000000000107cc0                vfs_lookup
+                0x0000000000107d30                vfs_print_list
+ *fill*         0x0000000000107d81        0xf 
+ .text          0x0000000000107d90       0x86 build/obj/fs/tmpfs.o
+                0x0000000000107dd0                tmpfs_create_root
+ *fill*         0x0000000000107e16        0xa 
+ .text          0x0000000000107e20       0x3e build/obj/fs/procfs.o
+                0x0000000000107e30                procfs_create_root
+ *fill*         0x0000000000107e5e        0x2 
+ .text          0x0000000000107e60       0x73 build/obj/fs/devfs.o
+                0x0000000000107e60                devfs_create_root
+                0x0000000000107ea0                devfs_root
+                0x0000000000107eb0                devfs_set_root
+                0x0000000000107ec0                devfs_add_chardev
+                0x0000000000107ed0                devfs_add_blockdev
+ *fill*         0x0000000000107ed3        0xd 
+ .text          0x0000000000107ee0      0x122 build/obj/boot/mb2.o
+                0x0000000000107ee0                _start
+ .text          0x0000000000108002       0x23 build/obj/cpu/usermode.o
+                0x0000000000108002                enter_usermode
+ .text          0x0000000000108025       0x7b build/obj/cpu/syscall_entry.o
+                0x0000000000108025                syscall_entry
+ .text          0x00000000001080a0      0x1ec build/obj/cpu/ints/isr.o
+                0x00000000001080a0                isr_common_stub
+                0x00000000001080f1                isr0
+                0x00000000001080f7                isr1
+                0x00000000001080fd                isr2
+                0x0000000000108103                isr3
+                0x0000000000108109                isr4
+                0x000000000010810f                isr5
+                0x0000000000108115                isr6
+                0x000000000010811b                isr7
+                0x0000000000108124                isr8
+                0x000000000010812b                isr9
+                0x0000000000108134                isr10
+                0x000000000010813b                isr11
+                0x0000000000108142                isr12
+                0x0000000000108149                isr13
+                0x0000000000108150                isr14
+                0x0000000000108157                isr15
+                0x0000000000108160                isr16
+                0x0000000000108169                isr17
+                0x0000000000108172                isr18
+                0x000000000010817b                isr19
+                0x0000000000108184                isr20
+                0x000000000010818d                isr21
+                0x0000000000108196                isr22
+                0x000000000010819f                isr23
+                0x00000000001081a8                isr24
+                0x00000000001081b1                isr25
+                0x00000000001081ba                isr26
+                0x00000000001081c3                isr27
+                0x00000000001081cc                isr28
+                0x00000000001081d5                isr29
+                0x00000000001081de                isr30
+                0x00000000001081e7                isr31
+                0x00000000001081f0                isr32
+                0x00000000001081f9                isr33
+                0x0000000000108202                isr34
+                0x000000000010820b                isr35
+                0x0000000000108214                isr36
+                0x000000000010821d                isr37
+                0x0000000000108226                isr38
+                0x000000000010822f                isr39
+                0x0000000000108238                isr40
+                0x0000000000108241                isr41
+                0x000000000010824a                isr42
+                0x0000000000108253                isr43
+                0x000000000010825c                isr44
+                0x0000000000108265                isr45
+                0x000000000010826e                isr46
+                0x0000000000108277                isr47
+                0x0000000000108280                isr128
+ .text          0x000000000010828c       0x4d build/obj/gen/context.o
+                0x000000000010828c                context_switch
+
+.iplt           0x00000000001082d9        0x0
+ .iplt          0x00000000001082d9        0x0 build/obj/core/kernel.o
+
+.fixup          0x00000000001082d9        0xd
+ .fixup         0x00000000001082d9        0xd build/obj/cpu/ints/interrupts.o
+
+.text.unlikely  0x00000000001082e6        0xa
+ .text.unlikely
+                0x00000000001082e6        0xa build/obj/gen/thread.o
+
+.rodata         0x0000000000109000      0x24a
+ *(.rodata)
+ .rodata        0x0000000000109000       0x40 build/obj/cpu/gdt.o
+ .rodata        0x0000000000109040      0x130 build/obj/cpu/com/debug.o
+ .rodata        0x0000000000109170       0x98 build/obj/drv/video/videom.o
+ .rodata        0x0000000000109208       0x42 build/obj/boot/mb2.o
+
+.rodata.str1.1  0x000000000010924a      0x657
+ .rodata.str1.1
+                0x000000000010924a      0x657 build/obj/core/kernel.o
+                                        0x20d (size before relaxing)
+ .rodata.str1.1
+                0x00000000001098a1        0x0 build/obj/core/modules.o
+                                         0xad (size before relaxing)
+ .rodata.str1.1
+                0x00000000001098a1        0x0 build/obj/core/syscall.o
+                                         0xa7 (size before relaxing)
+ .rodata.str1.1
+                0x00000000001098a1        0x0 build/obj/core/init.o
+                                        0x118 (size before relaxing)
+ .rodata.str1.1
+                0x00000000001098a1        0x0 build/obj/core/elf.o
+                                         0x8b (size before relaxing)
+ .rodata.str1.1
+                0x00000000001098a1        0x0 build/obj/core/cpio.o
+                                         0x8a (size before relaxing)
+ .rodata.str1.1
+                0x00000000001098a1        0x0 build/obj/cpu/com/debug.o
+                                          0x7 (size before relaxing)
+ .rodata.str1.1
+                0x00000000001098a1        0x0 build/obj/cpu/ints/interrupts.o
+                                         0xb2 (size before relaxing)
+ .rodata.str1.1
+                0x00000000001098a1        0x0 build/obj/drv/video/videom.o
+                                         0x23 (size before relaxing)
+ .rodata.str1.1
+                0x00000000001098a1        0x0 build/obj/gen/string.o
+                                         0x1d (size before relaxing)
+ .rodata.str1.1
+                0x00000000001098a1        0x0 build/obj/gen/thread.o
+                                          0x5 (size before relaxing)
+ .rodata.str1.1
+                0x00000000001098a1        0x0 build/obj/fs/sysfs.o
+                                          0x2 (size before relaxing)
+ .rodata.str1.1
+                0x00000000001098a1        0x0 build/obj/fs/vfs.o
+                                          0xe (size before relaxing)
+ .rodata.str1.1
+                0x00000000001098a1        0x0 build/obj/fs/tmpfs.o
+                                          0x2 (size before relaxing)
+ .rodata.str1.1
+                0x00000000001098a1        0x0 build/obj/fs/procfs.o
+                                          0x2 (size before relaxing)
+ .rodata.str1.1
+                0x00000000001098a1        0x0 build/obj/fs/devfs.o
+                                          0x2 (size before relaxing)
+
+.rodata.str1.8  0x00000000001098a8      0xaba
+ .rodata.str1.8
+                0x00000000001098a8      0xaba build/obj/core/kernel.o
+                                         0x40 (size before relaxing)
+ .rodata.str1.8
+                0x000000000010a362        0x0 build/obj/core/modules.o
+                                        0x234 (size before relaxing)
+ .rodata.str1.8
+                0x000000000010a362        0x0 build/obj/core/syscall.o
+                                         0xe5 (size before relaxing)
+ .rodata.str1.8
+                0x000000000010a362        0x0 build/obj/core/init.o
+                                        0x1e9 (size before relaxing)
+ .rodata.str1.8
+                0x000000000010a362        0x0 build/obj/core/elf.o
+                                        0x1b5 (size before relaxing)
+ .rodata.str1.8
+                0x000000000010a362        0x0 build/obj/core/cpio.o
+                                        0x1e9 (size before relaxing)
+ .rodata.str1.8
+                0x000000000010a362        0x0 build/obj/cpu/ints/interrupts.o
+                                        0x112 (size before relaxing)
+ .rodata.str1.8
+                0x000000000010a362        0x0 build/obj/drv/video/videom.o
+                                         0x20 (size before relaxing)
+ .rodata.str1.8
+                0x000000000010a362        0x0 build/obj/gen/string.o
+                                         0x22 (size before relaxing)
+ .rodata.str1.8
+                0x000000000010a362        0x0 build/obj/gen/thread.o
+                                         0x5a (size before relaxing)
+
+.rodata.cst2    0x000000000010a362        0x2
+ .rodata.cst2   0x000000000010a362        0x2 build/obj/cpu/idt.o
+
+__ex_table      0x000000000010a368       0x10
+ __ex_table     0x000000000010a368       0x10 build/obj/cpu/ints/interrupts.o
+
+.rela.dyn       0x000000000010a378        0x0
+ .rela.got      0x000000000010a378        0x0 build/obj/core/kernel.o
+ .rela.iplt     0x000000000010a378        0x0 build/obj/core/kernel.o
+
+.data           0x000000000010b000       0x88
+ *(.data)
+ .data          0x000000000010b000        0x0 build/obj/core/kernel.o
+ .data          0x000000000010b000        0x0 build/obj/core/modules.o
+ .data          0x000000000010b000        0x8 build/obj/core/syscall.o
+ .data          0x000000000010b008        0x0 build/obj/core/init.o
+ .data          0x000000000010b008        0x0 build/obj/core/elf.o
+ .data          0x000000000010b008        0x0 build/obj/core/cpio.o
+ .data          0x000000000010b008        0x0 build/obj/cpu/gdt.o
+ .data          0x000000000010b008        0x0 build/obj/cpu/idt.o
+ .data          0x000000000010b008        0x0 build/obj/cpu/com/ports.o
+ .data          0x000000000010b008        0x0 build/obj/cpu/com/debug.o
+ .data          0x000000000010b008        0x0 build/obj/cpu/ints/pit.o
+ .data          0x000000000010b008        0x0 build/obj/cpu/ints/pic.o
+ .data          0x000000000010b008        0x0 build/obj/cpu/ints/interrupts.o
+ .data          0x000000000010b008        0x0 build/obj/drv/video/videom.o
+ .data          0x000000000010b008       0x10 build/obj/drv/video/vga_default.o
+ .data          0x000000000010b018        0x0 build/obj/gen/string.o
+ .data          0x000000000010b018        0x0 build/obj/gen/thread.o
+ .data          0x000000000010b018        0x8 build/obj/mem/mmu.o
+ .data          0x000000000010b020        0x0 build/obj/fs/sysfs.o
+ .data          0x000000000010b020        0x0 build/obj/fs/vfs.o
+ .data          0x000000000010b020       0x28 build/obj/fs/tmpfs.o
+ *fill*         0x000000000010b048       0x18 
+ .data          0x000000000010b060       0x28 build/obj/fs/procfs.o
+ .data          0x000000000010b088        0x0 build/obj/fs/devfs.o
+ .data          0x000000000010b088        0x0 build/obj/cpu/usermode.o
+ .data          0x000000000010b088        0x0 build/obj/cpu/syscall_entry.o
+ .data          0x000000000010b088        0x0 build/obj/cpu/ints/isr.o
+ .data          0x000000000010b088        0x0 build/obj/gen/context.o
+
+.got            0x000000000010b088        0x0
+ .got           0x000000000010b088        0x0 build/obj/core/kernel.o
+
+.got.plt        0x000000000010b088        0x0
+ .got.plt       0x000000000010b088        0x0 build/obj/core/kernel.o
+
+.igot.plt       0x000000000010b088        0x0
+ .igot.plt      0x000000000010b088        0x0 build/obj/core/kernel.o
+
+.bss            0x000000000010c000    0x14000
+ *(COMMON)
+ *(.bss)
+ .bss           0x000000000010c000     0x8000 build/obj/core/kernel.o
+ .bss           0x0000000000114000     0x10e0 build/obj/core/modules.o
+                0x0000000000114000                module_count
+                0x0000000000114020                modules
+ .bss           0x00000000001150e0     0x1020 build/obj/core/syscall.o
+                0x00000000001150e0                syscall_saved_user_r11
+                0x00000000001150e8                syscall_saved_user_rcx
+                0x00000000001150f0                syscall_saved_user_rsp
+                0x00000000001150f8                syscall_kernel_rsp0
+ .bss           0x0000000000116100       0x68 build/obj/core/init.o
+                0x0000000000116100                current_image
+ .bss           0x0000000000116168        0x0 build/obj/core/elf.o
+ *fill*         0x0000000000116168       0x18 
+ .bss           0x0000000000116180      0xa20 build/obj/core/cpio.o
+ .bss           0x0000000000116ba0       0xb8 build/obj/cpu/gdt.o
+ *fill*         0x0000000000116c58        0x8 
+ .bss           0x0000000000116c60     0x1020 build/obj/cpu/idt.o
+ .bss           0x0000000000117c80        0x0 build/obj/cpu/com/ports.o
+ .bss           0x0000000000117c80        0x0 build/obj/cpu/com/debug.o
+ .bss           0x0000000000117c80        0x8 build/obj/cpu/ints/pit.o
+                0x0000000000117c80                pit_ticks
+ .bss           0x0000000000117c88        0x0 build/obj/cpu/ints/pic.o
+ .bss           0x0000000000117c88        0x0 build/obj/cpu/ints/interrupts.o
+ *fill*         0x0000000000117c88       0x18 
+ .bss           0x0000000000117ca0      0x214 build/obj/drv/video/videom.o
+ .bss           0x0000000000117eb4        0x4 build/obj/drv/video/vga_default.o
+ .bss           0x0000000000117eb8        0x0 build/obj/gen/string.o
+ *fill*         0x0000000000117eb8        0x8 
+ .bss           0x0000000000117ec0      0x240 build/obj/gen/thread.o
+ .bss           0x0000000000118100       0x10 build/obj/mem/mmu.o
+ *fill*         0x0000000000118110       0x10 
+ .bss           0x0000000000118120       0x28 build/obj/fs/sysfs.o
+ *fill*         0x0000000000118148       0x18 
+ .bss           0x0000000000118160      0x120 build/obj/fs/vfs.o
+ .bss           0x0000000000118280        0x0 build/obj/fs/tmpfs.o
+ .bss           0x0000000000118280        0x0 build/obj/fs/procfs.o
+ .bss           0x0000000000118280       0x48 build/obj/fs/devfs.o
+ *fill*         0x00000000001182c8      0xd38 
+ .bss           0x0000000000119000     0x7000 build/obj/boot/mb2.o
+ .bss           0x0000000000120000        0x0 build/obj/cpu/usermode.o
+ .bss           0x0000000000120000        0x0 build/obj/cpu/syscall_entry.o
+ .bss           0x0000000000120000        0x0 build/obj/cpu/ints/isr.o
+ .bss           0x0000000000120000        0x0 build/obj/gen/context.o
+                0x0000000000120000                _kernel_end = .
+
+/DISCARD/
+ *(.eh_frame)
+ *(.comment)
+LOAD build/obj/core/kernel.o
+LOAD build/obj/core/modules.o
+LOAD build/obj/core/syscall.o
+LOAD build/obj/core/init.o
+LOAD build/obj/core/elf.o
+LOAD build/obj/core/cpio.o
+LOAD build/obj/cpu/gdt.o
+LOAD build/obj/cpu/idt.o
+LOAD build/obj/cpu/com/ports.o
+LOAD build/obj/cpu/com/debug.o
+LOAD build/obj/cpu/ints/pit.o
+LOAD build/obj/cpu/ints/pic.o
+LOAD build/obj/cpu/ints/interrupts.o
+LOAD build/obj/drv/video/videom.o
+LOAD build/obj/drv/video/vga_default.o
+LOAD build/obj/gen/string.o
+LOAD build/obj/gen/thread.o
+LOAD build/obj/mem/mmu.o
+LOAD build/obj/fs/sysfs.o
+LOAD build/obj/fs/vfs.o
+LOAD build/obj/fs/tmpfs.o
+LOAD build/obj/fs/procfs.o
+LOAD build/obj/fs/devfs.o
+LOAD build/obj/boot/mb2.o
+LOAD build/obj/cpu/usermode.o
+LOAD build/obj/cpu/syscall_entry.o
+LOAD build/obj/cpu/ints/isr.o
+LOAD build/obj/gen/context.o
+OUTPUT(build/bin/azurix.elf elf64-x86-64)

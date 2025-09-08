@@ -1,0 +1,16 @@
+# Core
+CONFIG_BUSYBOX=y
+CONFIG_FEATURE_INSTALLER=y
+CONFIG_INSTALL_APPLET_SYMLINKS=y
+
+# Shell
+CONFIG_SH_IS_ASH=y
+CONFIG_ASH=y
+CONFIG_ASH_OPTIMIZE_FOR_SIZE=y
+
+# Tool groups to avoid Linux-only headers are left disabled by allnoconfig
+
+# Linking
+CONFIG_STATIC=y
+# CONFIG_PIE is not set
+# CONFIG_DESKTOP is not set

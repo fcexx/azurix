@@ -1,0 +1,7 @@
+#!/bin/sh
+echo "[init] running"
+echo "--- BusyBox banner ---"
+/bin/busybox --help | head -n 5
+echo "-----------------------"
+echo "Spawning shell..."
+exec /bin/busybox sh
